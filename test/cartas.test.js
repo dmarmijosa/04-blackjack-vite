@@ -5,7 +5,7 @@ import { crearDeck, pedirCarta, valorCarta } from '../src/blackjack/usecases/ind
 test('el mazo barajado contiene todas las cartas una sola vez', () => {
   const palos = ['C', 'D', 'H', 'S'];
   const figuras = ['A', 'J', 'Q', 'K'];
-  const valores = [...Array.from({ length: 9 }, (_, i) => i + 2), ...figuras];
+  const valores = [...Array.from({ length: 9 }, (_valorSinUsar, indiceValor) => indiceValor + 2), ...figuras];
   const esperado = new Set(palos.flatMap(palo => valores.map(valor => `${valor}${palo}`)));
   const mazo = crearDeck(palos, figuras);
 

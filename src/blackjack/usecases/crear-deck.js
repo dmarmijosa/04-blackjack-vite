@@ -23,9 +23,9 @@ export const crearDeck = (tiposDeCarta, tiposEspeciales) => {
     }
   }
 
-  for (let i = deck.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [deck[i], deck[j]] = [deck[j], deck[i]];
+  for (let indiceActual = deck.length - 1; indiceActual > 0; indiceActual--) {
+    const indiceAleatorio = Math.floor(Math.random() * (indiceActual + 1));
+    [deck[indiceActual], deck[indiceAleatorio]] = [deck[indiceAleatorio], deck[indiceActual]];
   }
 
   return deck;

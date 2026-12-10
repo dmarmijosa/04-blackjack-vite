@@ -16,7 +16,7 @@ function elemento() {
   };
 }
 
-test('la partida impide plantarse sin cartas y restaura los controles al reiniciar', async (t) => {
+test('la partida impide plantarse sin cartas y restaura los controles al reiniciar', async (contextoPrueba) => {
   const pedir = elemento();
   const detener = elemento();
   const nuevo = elemento();
@@ -36,13 +36,13 @@ test('la partida impide plantarse sin cartas y restaura los controles al reinici
     querySelectorAll: () => marcador,
     createElement: elemento,
   };
-  globalThis.alert = t.mock.fn();
-  t.after(() => {
+  globalThis.alert = contextoPrueba.mock.fn();
+  contextoPrueba.after(() => {
     delete globalThis.document;
     delete globalThis.alert;
   });
-  t.mock.method(Math, 'random', () => 0.9999);
-  t.mock.method(globalThis, 'setTimeout', callback => callback());
+  contextoPrueba.mock.method(Math, 'random', () => 0.9999);
+  contextoPrueba.mock.method(globalThis, 'setTimeout', callback => callback());
 
   await import('../src/blackjack/index.js');
   assert.equal(detener.disabled, true);
@@ -62,7 +62,7 @@ test('la partida impide plantarse sin cartas y restaura los controles al reinici
   assert.equal(globalThis.alert.mock.callCount(), 1);
 
   nuevo.click();
-  assert.deepEqual(marcador.map(m => m.innerText), ['0', '0']);
+  assert.deepEqual(marcador.map(marcadorJugador => marcadorJugador.innerText), ['0', '0']);
   assert.deepEqual([jugador.children.length, computadora.children.length], [0, 0]);
   assert.equal(pedir.disabled, false);
   assert.equal(detener.disabled, true);
