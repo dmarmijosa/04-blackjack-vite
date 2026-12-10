@@ -1,4 +1,6 @@
-import { pedirCarta, valorCarta, crearCartaHTML } from './';
+import { crearCartaHTML } from './crear-carta-html.js';
+import { pedirCarta } from './pedir-carta.js';
+import { valorCarta } from './valor-carta.js';
 
 /**
  * turno de la computadora
